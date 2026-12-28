@@ -1,4 +1,4 @@
-from django.contrib import admin
+﻿from django.contrib import admin
 from django.contrib.auth.models import Group
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 
@@ -16,10 +16,10 @@ class UserAdmin(BaseUserAdmin):
     list_display_links = ('username', 'id')
     fieldsets = (
         (None, {'fields': ('username', 'email', 'password')}),
-        ('Личная информация', {'fields': ('first_name', 'last_name')})
+        ('Р›РёС‡РЅР°СЏ РёРЅС„РѕСЂРјР°С†РёСЏ', {'fields': ('first_name', 'last_name')})
     )
 
-    @admin.display(description='Постов у пользователя')
+    @admin.display(description='РџРѕСЃС‚РѕРІ Сѓ РїРѕР»СЊР·РѕРІР°С‚РµР»СЏ')
     def posts_count(self, obj):
         return obj.posts.count()
 
@@ -32,7 +32,7 @@ class PostAdmin(admin.ModelAdmin):
     list_display_links = ('title',)
     list_editable = ('category', 'is_published', 'location')
     list_filter = ('created_at', )
-    empty_value_display = '-пусто-'
+    empty_value_display = '-РїСѓСЃС‚Рѕ-'
 
 
 @admin.register(Category)
@@ -42,7 +42,7 @@ class CategoryAdmin(admin.ModelAdmin):
                     'is_published', 'created_at')
     list_editable = ('slug', 'is_published')
     list_filter = ('created_at', )
-    empty_value_display = '-пусто-'
+    empty_value_display = '-РїСѓСЃС‚Рѕ-'
 
 
 @admin.register(Location)
@@ -51,7 +51,9 @@ class LocationAdmin(admin.ModelAdmin):
     list_display = ('pk', 'name', 'is_published', 'created_at')
     list_editable = ('is_published', )
     list_filter = ('created_at', )
-    empty_value_display = '-пусто-'
+    empty_value_display = '-РїСѓСЃС‚Рѕ-'
 
 
 admin.site.unregister(Group)
+
+

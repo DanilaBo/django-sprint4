@@ -3,12 +3,21 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
 
+from users import views as users_views
+
+handler403 = 'pages.views.permission_denied'
+handler404 = 'pages.views.page_not_found'
+handler500 = 'pages.views.server_error'
+
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('pages/', include('pages.urls', namespace='pages')),
+    path('pages/', include('pages.urls')),
     path('auth/', include('django.contrib.auth.urls')),
-    path('auth/registration/', include('users.urls')),
-    path('', include('users.urls')),
+    path(
+        'auth/registration/',
+        users_views.register,
+        name='registration',
+    ),
     path('', include('blog.urls', namespace='blog')),
 ]
 
